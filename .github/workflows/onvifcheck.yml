@@ -4,7 +4,7 @@ name: onvifcheck
 # against them in a private network namespace, on the change and on its base, then compares
 # the two runs test by test. The job fails only when a test is worse than on the base, so the
 # tests master itself still fails do not hold a pull request back. The comparison is the job
-# summary; both runs are an artifact. The repository's own Python tests run first.
+# summary; both runs are an artifact. The repository's own Python tests run on the built tree.
 
 on:
   pull_request:
@@ -57,9 +57,6 @@ jobs:
       - name: Install onvifcheck
         run: python -m pip install -r onvifcheck/requirements.txt
 
-      - name: The repository's tests
-        run: python -m unittest discover -s head/tests -p 'test_*.py' -v
-
       - name: Fetch the ONVIF schemas
         # before the runs, which have no route out of their namespace; cached copies are kept
         working-directory: onvifcheck
@@ -95,6 +92,10 @@ jobs:
             echo "::warning::the base does not build: no comparison"
             rm -rf build-base
           fi
+
+      - name: The repository's tests
+        # from the built tree: the CGI tests run the onvif_simple_server they find at its top
+        run: python -m unittest discover -s build-head/tests -p 'test_*.py' -v
 
       - name: Run onvifcheck
         run: |
