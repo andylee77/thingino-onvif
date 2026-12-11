@@ -46,6 +46,10 @@ jobs:
       - name: Install onvifcheck
         run: python -m pip install -r onvifcheck/requirements.txt
 
+      - name: Fetch the ONVIF schemas
+        # before the runs: they run in a network namespace with no route out
+        run: python onvifcheck/onvifcheck.py --fetch-schemas
+
       - name: Allow unprivileged user namespaces
         # onvif_host.py --ns runs under unshare -rmn; Ubuntu 24.04 restricts that by default.
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
