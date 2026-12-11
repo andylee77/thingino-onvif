@@ -5,11 +5,11 @@
     <SOAP-ENV:Body>
         <tds:GetNTPResponse>
             <tds:NTPInformation>
-                <tt:FromDHCP>false</tt:FromDHCP>
                 <tt:NTPManual>
                     <tt:Type>DNS</tt:Type>
                     <tt:DNSname>%NTP_SERVER%</tt:DNSname>
                 </tt:NTPManual>
+                <tt:FromDHCP>false</tt:FromDHCP>
             </tds:NTPInformation>
         </tds:GetNTPResponse>
     </SOAP-ENV:Body>
