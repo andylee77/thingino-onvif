@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  ONVIFCHECK_REF: v0.1.0
+  ONVIFCHECK_REF: v0.1.1
 
 jobs:
   onvifcheck:
