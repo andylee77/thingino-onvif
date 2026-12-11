@@ -5,8 +5,8 @@
     <SOAP-ENV:Body>
         <tds:GetSystemDateAndTimeResponse>
             <tds:SystemDateAndTime>
-                <tt:DateTimeType>Manual</tt:DateTimeType>
                 <tt:DaylightSavings>%DST%</tt:DaylightSavings>
+                <tt:DateTimeType>Manual</tt:DateTimeType>
                 <tt:TimeZone>
                     <tt:TZ>%TZ%</tt:TZ>
                 </tt:TimeZone>
