@@ -1566,7 +1566,7 @@ int ptz_relative_move()
                 // Apply reverse if needed (in ONVIF space before conversion)
                 ptz_apply_reverse(&pan_onvif, &tilt_onvif);
                 // Convert from ONVIF delta to machine delta.
-                // The jump_to_rel backend (/bin/motors -d g) takes a
+                // The jump_to_rel backend (/bin/motors move) takes a
                 // LOGICAL-frame delta: the motor daemon applies the axis
                 // inversion itself, so this layer must NOT mirror the
                 // value again (unlike the absolute/continuous paths,
@@ -1600,7 +1600,7 @@ int ptz_relative_move()
                     ret = -10;
                 }
                 if (ret == 0) {
-                    // FOV translation also feeds jump_to_rel (/bin/motors -d g),
+                    // FOV translation also feeds jump_to_rel (/bin/motors move),
                     // which takes a logical-frame delta: the motor daemon
                     // applies the axis inversion itself, so do not mirror
                     // the value here (see generic space handling above).
@@ -2276,7 +2276,7 @@ int ptz_set_preset()
             return -11;
         }
         // Refresh the daemon's cached home so GotoHomePosition follows.
-        run_command_silent("/bin/motors -R");
+        run_command_silent("/bin/motors reload");
         long size = cat(NULL, "ptz_service_files/SetPreset.xml", 2, "%PRESET_TOKEN%", "home");
         output_http_headers(size);
         return cat("stdout", "ptz_service_files/SetPreset.xml", 2, "%PRESET_TOKEN%", "home");
