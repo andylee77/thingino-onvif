@@ -1565,7 +1565,9 @@ int ptz_relative_move()
                 double tilt_onvif = atof(y);
                 // Apply reverse if needed (in ONVIF space before conversion)
                 ptz_apply_reverse(&pan_onvif, &tilt_onvif);
-                // Convert from ONVIF delta to machine delta.
+                // Convert from ONVIF delta to machine delta. Generic space is
+                // normalised -1..1 over the full range, like the absolute space
+                // (pan_min/pan_max are degrees, the spherical range).
                 // The jump_to_rel backend (/bin/motors move) takes a
                 // LOGICAL-frame delta: the motor daemon applies the axis
                 // inversion itself, so this layer must NOT mirror the
@@ -1574,15 +1576,15 @@ int ptz_relative_move()
                 dx = ptz_onvif_to_machine_units(pan_onvif,
                                                 service_ctx.ptz_node.min_step_x,
                                                 service_ctx.ptz_node.max_step_x,
-                                                service_ctx.ptz_node.pan_min,
-                                                service_ctx.ptz_node.pan_max,
+                                                -1.0,
+                                                1.0,
                                                 false,
                                                 true);
                 dy = ptz_onvif_to_machine_units(tilt_onvif,
                                                 service_ctx.ptz_node.min_step_y,
                                                 service_ctx.ptz_node.max_step_y,
-                                                service_ctx.ptz_node.tilt_min,
-                                                service_ctx.ptz_node.tilt_max,
+                                                -1.0,
+                                                1.0,
                                                 false,
                                                 true);
                 pantilt_present = 1;
